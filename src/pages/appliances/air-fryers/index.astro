@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Card from '@components/Card.astro';
+import { breadcrumbSchema } from '@lib/schema';
+
+/** Sub-hub (cluster page) template — /appliances/air-fryers/ */
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Appliances', href: '/appliances/' },
+  { label: 'Air fryers', href: '/appliances/air-fryers/' },
+];
+---
+
+<BaseLayout
+  title="Air Fryers for Small Kitchens"
+  description="Compact air fryer reviews, comparisons, and sizing guidance for small kitchens — measured counter footprints, clearance needs, and honest skip-it advice."
+  path="/appliances/air-fryers/"
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <div class="container container--wide">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>Air fryers for small kitchens</h1>
+    <p class="intro">
+      An air fryer replaces a deep fryer, crisps leftovers better than a
+      microwave, and — in the right size — earns permanent counter status even
+      in a galley kitchen. In the wrong size, it lives in a closet. We measure
+      footprint and required clearance so you can decide before you buy.
+    </p>
+
+    <div class="card-grid">
+      <Card
+        title="Best compact air fryers"
+        href="/appliances/air-fryers/best-compact-air-fryers/"
+        eyebrow="Comparison"
+        description="Our measured picks by footprint, capacity, and clearance."
+      />
+      <Card
+        title="Air fryer size guide"
+        href="/appliances/air-fryers/air-fryer-size-guide/"
+        eyebrow="Guide"
+        description="How much capacity you actually need for 1, 2, or 4 people."
+      />
+      <Card
+        title="Example Compact Air Fryer 4Qt review"
+        href="/appliances/air-fryers/example-compact-air-fryer-4qt-review/"
+        eyebrow="Review"
+        description="Placeholder review demonstrating the single-review template."
+      />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .intro {
+    max-width: var(--content-width);
+    color: var(--c-text-muted);
+  }
+  .card-grid {
+    display: grid;
+    gap: var(--sp-4);
+    grid-template-columns: 1fr;
+    margin-block: var(--sp-6) var(--sp-8);
+  }
+  @media (min-width: 768px) {
+    .card-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

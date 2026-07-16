@@ -1,0 +1,47 @@
+---
+import type { Faq } from '@lib/types';
+
+/**
+ * FAQ accordion — native <details>, keyboard-accessible with zero JS.
+ * Pair with faqSchema() ONLY when these FAQs visibly render on the page.
+ */
+interface Props {
+  faqs: Faq[];
+}
+
+const { faqs } = Astro.props;
+---
+
+<section class="faq" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">Frequently asked questions</h2>
+  {
+    faqs.map((f) => (
+      <details>
+        <summary>{f.question}</summary>
+        <p>{f.answer}</p>
+      </details>
+    ))
+  }
+</section>
+
+<style>
+  details {
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    background: var(--c-surface);
+    margin-bottom: var(--sp-3);
+  }
+  summary {
+    padding: var(--sp-4);
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  summary:hover {
+    color: var(--c-accent-strong);
+  }
+  details p {
+    padding: 0 var(--sp-4) var(--sp-4);
+    margin: 0;
+  }
+</style>

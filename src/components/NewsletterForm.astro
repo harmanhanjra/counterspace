@@ -1,0 +1,63 @@
+---
+/**
+ * Newsletter signup — static form posting to the ESP endpoint (set at launch).
+ * No fake urgency, single field, honest copy.
+ */
+interface Props {
+  pageType?: string;
+}
+
+const { pageType = 'unknown' } = Astro.props;
+---
+
+<aside class="newsletter" aria-labelledby="nl-heading">
+  <h2 id="nl-heading">The Small Kitchen Letter</h2>
+  <p>
+    One email a month: what we tested, what failed, and what's actually worth
+    your counter space. No spam, unsubscribe anytime.
+  </p>
+  <form
+    method="post"
+    action="/api/subscribe"
+    class="nl-form plausible-event-name=newsletter_signup"
+    data-page-type={pageType}
+  >
+    <label for="nl-email" class="sr-only">Email address</label>
+    <input
+      id="nl-email"
+      type="email"
+      name="email"
+      required
+      autocomplete="email"
+      placeholder="you@example.com"
+    />
+    <button type="submit" class="btn btn--primary">Subscribe</button>
+  </form>
+</aside>
+
+<style>
+  .newsletter {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-6);
+    margin-block: var(--sp-8);
+  }
+  .newsletter h2 {
+    margin-top: 0;
+    font-size: var(--fs-md);
+  }
+  .nl-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+  }
+  .nl-form input {
+    flex: 1 1 16rem;
+    padding: var(--sp-3);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    font: inherit;
+    min-height: 44px;
+  }
+</style>

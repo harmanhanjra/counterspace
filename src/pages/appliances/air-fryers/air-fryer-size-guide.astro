@@ -1,0 +1,47 @@
+---
+import ProseLayout from '@layouts/ProseLayout.astro';
+import FaqAccordion from '@components/FaqAccordion.astro';
+import { faqSchema } from '@lib/schema';
+import { demoAuthor } from '@lib/demo-data';
+
+/** Informational support page for the air-fryer cluster. ⚠ Placeholder draft. */
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Appliances', href: '/appliances/' },
+  { label: 'Air fryers', href: '/appliances/air-fryers/' },
+  { label: 'Air fryer size guide', href: '/appliances/air-fryers/air-fryer-size-guide/' },
+];
+
+const faqs = [
+  {
+    question: 'What size air fryer do I need for two people?',
+    answer:
+      'Placeholder answer — replaced by verified editorial content before launch.',
+  },
+];
+---
+
+<ProseLayout
+  title="Air Fryer Size Guide: How Much Capacity You Actually Need"
+  description="Air fryer sizing for 1, 2, or 4 people — and how label capacity differs from usable capacity. Placeholder draft."
+  path="/appliances/air-fryers/air-fryer-size-guide/"
+  crumbs={crumbs}
+  author={demoAuthor}
+  datePublished="2026-07-16"
+  dateModified="2026-07-16"
+  extraSchemas={[faqSchema(faqs)]}
+>
+  <p>
+    <em
+      >⚠ Placeholder draft demonstrating the informational template within a
+      cluster. Links up to the <a href="/appliances/air-fryers/">air fryer hub</a>
+      and across to the
+      <a href="/appliances/air-fryers/best-compact-air-fryers/">comparison</a>.</em
+    >
+  </p>
+  <h2>Label capacity vs usable capacity (placeholder)</h2>
+  <p>Placeholder section.</p>
+  <h2>Sizing by household (placeholder)</h2>
+  <p>Placeholder section.</p>
+  <FaqAccordion faqs={faqs} />
+</ProseLayout>

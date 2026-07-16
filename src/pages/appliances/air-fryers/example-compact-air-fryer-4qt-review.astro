@@ -1,0 +1,129 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Disclosure from '@components/Disclosure.astro';
+import Byline from '@components/Byline.astro';
+import SpecSheet from '@components/SpecSheet.astro';
+import ProsCons from '@components/ProsCons.astro';
+import BuySkip from '@components/BuySkip.astro';
+import EvidenceBox from '@components/EvidenceBox.astro';
+import AffiliateCta from '@components/AffiliateCta.astro';
+import AlternativesStrip from '@components/AlternativesStrip.astro';
+import { breadcrumbSchema, articleSchema, productSchema } from '@lib/schema';
+import { demoProducts, demoPicks, demoAuthor } from '@lib/demo-data';
+
+/**
+ * SINGLE REVIEW TEMPLATE.
+ * No Review/aggregateRating schema — Article + Product only, per policy.
+ * ⚠ Placeholder demo data until Sanity is connected.
+ */
+const product = demoProducts[0];
+const pick = demoPicks[0];
+const path = '/appliances/air-fryers/example-compact-air-fryer-4qt-review/';
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Appliances', href: '/appliances/' },
+  { label: 'Air fryers', href: '/appliances/air-fryers/' },
+  { label: `${product.name} review`, href: path },
+];
+const datePublished = '2026-07-16';
+const dateModified = '2026-07-16';
+
+const schemas = [
+  breadcrumbSchema(crumbs),
+  articleSchema({
+    headline: `${product.name} Review`,
+    description:
+      'Placeholder review description — replaced by CMS metaDescription at launch.',
+    path,
+    datePublished,
+    dateModified,
+    author: demoAuthor,
+  }),
+  productSchema({
+    name: product.name,
+    brand: product.brand,
+    description: 'Placeholder product description.',
+  }),
+];
+---
+
+<BaseLayout
+  title={`${product.name} Review`}
+  description="Placeholder review description — replaced by CMS metaDescription at launch."
+  path={path}
+  schemas={schemas}
+>
+  <article class="container">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>{product.name} review</h1>
+    <Byline
+      authorName={demoAuthor.name}
+      authorSlug={demoAuthor.slug}
+      authorRole={demoAuthor.role}
+      datePublished={datePublished}
+      dateModified={dateModified}
+    />
+    <Disclosure />
+
+    <section class="verdict" aria-labelledby="verdict-h">
+      <h2 id="verdict-h">Our verdict</h2>
+      <p>
+        Placeholder verdict: two to three sentences answering whether to buy it,
+        rendered from the review document's <code>verdict</code> field.
+      </p>
+      {
+        product.merchantLinks[0] && (
+          <AffiliateCta
+            link={product.merchantLinks[0]}
+            productSlug={product.slug}
+            position="verdict-box"
+          />
+        )
+      }
+    </section>
+
+    <SpecSheet product={product} />
+
+    <h2>Testing notes</h2>
+    <p>
+      <em
+        >⚠ Placeholder: this section renders the review's first-party
+        <code>testingNotes</code> field and stays empty — visibly — when a product
+        has not been hands-on tested.</em
+      >
+    </p>
+    <EvidenceBox kind="cited" title="Source notes">
+      <p>
+        Placeholder: claims not from our own testing are attributed here with
+        links to the manufacturer manual or spec sheet.
+      </p>
+    </EvidenceBox>
+
+    <ProsCons prosCons={pick.prosCons} />
+    <BuySkip buyIf={pick.buyIf} skipIf={pick.skipIf} />
+
+    <AlternativesStrip
+      products={[
+        {
+          product: demoProducts[1],
+          note: 'smaller footprint if you mostly cook for one',
+          path: undefined,
+        },
+      ]}
+    />
+  </article>
+</BaseLayout>
+
+<style>
+  .verdict {
+    background: var(--c-surface);
+    border: 2px solid var(--c-accent);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-6);
+    margin-block: var(--sp-4);
+  }
+  .verdict h2 {
+    margin-top: 0;
+  }
+</style>

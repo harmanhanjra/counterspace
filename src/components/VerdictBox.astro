@@ -1,0 +1,85 @@
+---
+import type { Pick } from '@lib/types';
+import AffiliateCta from './AffiliateCta.astro';
+
+/**
+ * Verdict-first summary box — first viewport of every comparison page.
+ * Answers: what's the pick, why, who should skip it.
+ */
+interface Props {
+  picks: Pick[];
+}
+
+const { picks } = Astro.props;
+---
+
+<section class="verdict-box" aria-labelledby="verdict-heading">
+  <h2 id="verdict-heading">Our picks at a glance</h2>
+  <ul>
+    {
+      picks.map((p) => (
+        <li class="verdict-item">
+          <div class="verdict-text">
+            <span class="award">{p.awardLabel}</span>
+            <strong>
+              {p.reviewPath ? <a href={p.reviewPath}>{p.product.name}</a> : p.product.name}
+            </strong>
+            <p class="rationale">{p.rationale}</p>
+          </div>
+          {p.product.merchantLinks[0] && (
+            <AffiliateCta
+              link={p.product.merchantLinks[0]}
+              productSlug={p.product.slug}
+              position="verdict-box"
+            />
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .verdict-box {
+    background: var(--c-surface);
+    border: 2px solid var(--c-accent);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-6);
+    margin-block: var(--sp-6);
+  }
+  .verdict-box h2 {
+    margin-top: 0;
+    font-size: var(--fs-md);
+  }
+  .verdict-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .verdict-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding-block: var(--sp-4);
+    border-top: 1px solid var(--c-border);
+  }
+  .verdict-text {
+    flex: 1 1 20rem;
+  }
+  .award {
+    display: inline-block;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--c-accent-strong);
+    margin-right: var(--sp-2);
+  }
+  .rationale {
+    margin: var(--sp-1) 0 0;
+    color: var(--c-text-muted);
+    font-size: var(--fs-sm);
+  }
+</style>

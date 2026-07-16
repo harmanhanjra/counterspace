@@ -1,0 +1,100 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Card from '@components/Card.astro';
+import NewsletterForm from '@components/NewsletterForm.astro';
+import { SITE } from '@lib/site';
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    logo: new URL(SITE.organizationLogo, SITE.url).toString(),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: SITE.url,
+  },
+];
+---
+
+<BaseLayout title={SITE.name} description={SITE.description} path="/" schemas={schemas}>
+  <div class="container container--wide">
+    <section class="hero">
+      <h1>Kitchen gear that earns its counter space</h1>
+      <p class="hero-sub">
+        Reviews and buying guides for kitchens under 100 square feet. We measure
+        real footprints, test in real apartments, and tell you what to skip.
+      </p>
+      <p class="hero-links">
+        <a href="/how-we-test/" class="btn btn--secondary">How we test</a>
+        <a href="/guides/first-apartment-kitchen-checklist/" class="btn btn--primary"
+          >First-apartment checklist</a
+        >
+      </p>
+    </section>
+
+    <section aria-labelledby="browse-heading">
+      <h2 id="browse-heading">Browse by category</h2>
+      <div class="card-grid">
+        <Card
+          title="Small-space appliances"
+          href="/appliances/"
+          eyebrow="Category"
+          description="Air fryers, induction burners, toaster ovens, and coffee makers sized for real counters."
+        />
+        <Card
+          title="Cookware"
+          href="/cookware/"
+          eyebrow="Category"
+          description="Pans and nesting sets for two-burner stoves and one-cabinet kitchens."
+        />
+        <Card
+          title="Storage & organization"
+          href="/storage-and-organization/"
+          eyebrow="Category"
+          description="Renter-friendly ways to triple your usable space without drilling."
+        />
+        <Card
+          title="Guides"
+          href="/guides/"
+          eyebrow="Learn"
+          description="Setup checklists, ventilation workarounds, and renter-friendly upgrades."
+        />
+      </div>
+    </section>
+
+    <NewsletterForm pageType="homepage" />
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--sp-12);
+    max-width: 40rem;
+  }
+  .hero-sub {
+    font-size: var(--fs-md);
+    color: var(--c-text-muted);
+    margin-block: var(--sp-4) var(--sp-6);
+  }
+  .hero-links {
+    display: flex;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+  }
+  .card-grid {
+    display: grid;
+    gap: var(--sp-4);
+    grid-template-columns: 1fr;
+    margin-block: var(--sp-4) var(--sp-8);
+  }
+  @media (min-width: 768px) {
+    .card-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+/**
+ * Search page — Pagefind UI island (loads only here; zero JS elsewhere).
+ * noindex: search results must not enter the index.
+ */
+---
+
+<BaseLayout
+  title="Search"
+  description="Search CounterSpace reviews and guides."
+  path="/search/"
+  noindex={true}
+>
+  <div class="container">
+    <h1>Search</h1>
+    <div id="search" class="search-box"></div>
+    <noscript><p>Search requires JavaScript. Try browsing <a href="/appliances/">categories</a> instead.</p></noscript>
+  </div>
+</BaseLayout>
+
+<script is:inline type="module">
+  // Pagefind assets are generated into /pagefind/ at build time — this module
+  // only resolves at runtime, so it must stay inline (outside Vite's graph).
+  const { PagefindUI } = await import('/pagefind/pagefind-ui.js');
+  new PagefindUI({
+    element: '#search',
+    showSubResults: true,
+  });
+  // count searches without storing queries (privacy: event only, no terms)
+  document.querySelector('#search')?.addEventListener(
+    'input',
+    () => {
+      window.plausible?.('search_used');
+    },
+    { once: true }
+  );
+</script>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+
+<style>
+  .search-box {
+    margin-block: var(--sp-6);
+    min-height: 20rem;
+  }
+</style>

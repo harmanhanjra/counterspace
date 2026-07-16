@@ -1,0 +1,30 @@
+---
+import ProseLayout from '@layouts/ProseLayout.astro';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Contact', href: '/contact/' },
+];
+---
+
+<ProseLayout
+  title="Contact"
+  description="Get in touch with CounterSpace — corrections, questions, and product suggestions."
+  path="/contact/"
+  crumbs={crumbs}
+>
+  <p>
+    Spotted an error? Want us to test something? Email
+    <strong>hello@counterspace.example.com</strong>
+    <em>[replace with real address at launch]</em>.
+  </p>
+  <p>
+    Corrections are handled per our <a href="/editorial-policy/">editorial
+    policy</a> — reviewed within five business days.
+  </p>
+  <p>
+    PR and manufacturers: we accept review units only under the terms in our
+    <a href="/editorial-policy/">editorial policy</a>. Placement cannot be
+    bought.
+  </p>
+</ProseLayout>

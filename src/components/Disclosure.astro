@@ -1,0 +1,30 @@
+---
+/**
+ * FTC-compliant affiliate disclosure.
+ * MUST render above the first affiliate link on every monetized page —
+ * templates place it directly under the H1. Do not move below the fold.
+ */
+---
+
+<aside class="disclosure" aria-label="Affiliate disclosure">
+  <p>
+    <strong>We may earn a commission</strong> when you buy through links on this
+    page, at no extra cost to you. Products are chosen by our editors — never by
+    commission. <a href="/affiliate-disclosure/">Learn how we make money</a> and
+    <a href="/how-we-test/">how we test</a>.
+  </p>
+</aside>
+
+<style>
+  .disclosure {
+    background: var(--c-note-bg);
+    border: 1px solid var(--c-note-border);
+    border-radius: var(--radius);
+    padding: var(--sp-3) var(--sp-4);
+    font-size: var(--fs-sm);
+    margin-block: var(--sp-4);
+  }
+  .disclosure p {
+    margin: 0;
+  }
+</style>

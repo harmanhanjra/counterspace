@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { breadcrumbSchema } from '@lib/schema';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Cookware', href: '/cookware/' },
+];
+---
+
+<BaseLayout
+  title="Cookware for Small Kitchens"
+  description="Pans, pots, and nesting sets for two-burner stoves and one-cabinet kitchens. Reviews coming soon."
+  path="/cookware/"
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <div class="container container--wide">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>Cookware for small kitchens</h1>
+    <p>
+      Cookware coverage is in testing now. Meanwhile, start with our
+      <a href="/appliances/">small-space appliance reviews</a> or the
+      <a href="/guides/first-apartment-kitchen-checklist/">first-apartment checklist</a>.
+    </p>
+  </div>
+</BaseLayout>

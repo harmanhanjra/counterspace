@@ -1,0 +1,60 @@
+---
+/**
+ * Author byline + update banner. Real dates only — dateModified must be
+ * backed by an actual revision (enforced editorially, surfaced here).
+ */
+interface Props {
+  authorName: string;
+  authorSlug: string;
+  authorRole?: string;
+  datePublished: string;
+  dateModified: string;
+}
+
+const { authorName, authorSlug, authorRole, datePublished, dateModified } = Astro.props;
+const fmt = (iso: string) =>
+  new Date(iso + 'T00:00:00').toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+const updated = dateModified !== datePublished;
+---
+
+<div class="byline">
+  <p>
+    By <a href={`/authors/${authorSlug}/`} rel="author">{authorName}</a>
+    {authorRole && <span class="role">— {authorRole}</span>}
+  </p>
+  <p class="dates">
+    {
+      updated ? (
+        <>
+          Updated <time datetime={dateModified}>{fmt(dateModified)}</time>
+          <span class="pub"> · First published {fmt(datePublished)}</span>
+        </>
+      ) : (
+        <time datetime={datePublished}>{fmt(datePublished)}</time>
+      )
+    }
+  </p>
+</div>
+
+<style>
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-6);
+    font-size: var(--fs-sm);
+    color: var(--c-text-muted);
+    padding-block: var(--sp-2);
+    border-bottom: 1px solid var(--c-border);
+    margin-bottom: var(--sp-4);
+  }
+  .byline p {
+    margin: 0;
+  }
+  .role {
+    color: var(--c-text-muted);
+  }
+</style>

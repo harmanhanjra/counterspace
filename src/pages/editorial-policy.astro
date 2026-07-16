@@ -1,0 +1,51 @@
+---
+import ProseLayout from '@layouts/ProseLayout.astro';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Editorial policy', href: '/editorial-policy/' },
+];
+---
+
+<ProseLayout
+  title="Editorial Policy"
+  description="CounterSpace's rules for accuracy, corrections, updates, and editorial independence."
+  path="/editorial-policy/"
+  crumbs={crumbs}
+>
+  <h2>Accuracy</h2>
+  <ul>
+    <li>Product specifications live in structured, dated fields — every spec shows when and against what source it was verified.</li>
+    <li>We never invent test results, prices, or experiences. Untested claims are attributed to their sources.</li>
+    <li>Prices are not printed in article text; they change too fast to be honest. We link you to the current price instead.</li>
+  </ul>
+
+  <h2>Corrections</h2>
+  <p>
+    When we get something wrong, we fix it and log the correction below. To
+    report an error, use the <a href="/contact/">contact page</a> — corrections
+    are reviewed within five business days.
+  </p>
+  <h3>Correction log</h3>
+  <p><em>No corrections yet.</em></p>
+
+  <h2>Updates</h2>
+  <p>
+    "Updated" dates reflect substantive changes: re-testing, new picks, changed
+    recommendations. We do not change dates for cosmetic edits.
+  </p>
+
+  <h2>Independence</h2>
+  <p>
+    Merchants and manufacturers do not see content before publication, cannot
+    pay for placement, and cannot pay to remove criticism. Review units, when
+    accepted, are disclosed in the review.
+  </p>
+
+  <h2>AI assistance</h2>
+  <p>
+    Drafting tools may assist research and structure. Every published fact is
+    human-verified, every recommendation is human-decided, and a named author
+    is accountable for every page.
+  </p>
+</ProseLayout>

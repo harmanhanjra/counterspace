@@ -1,0 +1,94 @@
+---
+import { SITE } from '@lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container container--wide footer-grid">
+    <div>
+      <p class="footer-brand">{SITE.name}</p>
+      <p class="footer-tag">{SITE.tagline}.</p>
+      <p class="footer-disclosure">
+        {SITE.name} is reader-supported. When you buy through links on our site,
+        we may earn an affiliate commission at no extra cost to you.
+        <a href="/affiliate-disclosure/">How we make money</a>.
+      </p>
+    </div>
+    <nav aria-label="Site">
+      <h2 class="footer-heading">Site</h2>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/authors/">Authors</a></li>
+        <li><a href="/how-we-test/">How we test</a></li>
+        <li><a href="/editorial-policy/">Editorial policy</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Legal">
+      <h2 class="footer-heading">Legal</h2>
+      <ul>
+        <li><a href="/affiliate-disclosure/">Affiliate disclosure</a></li>
+        <li><a href="/privacy/">Privacy policy</a></li>
+        <li><a href="/cookies/">Cookie policy</a></li>
+        <li><a href="/terms/">Terms of use</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container container--wide footer-bottom">
+    <p>© {year} {SITE.name}. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--c-surface-alt);
+    border-top: 1px solid var(--c-border);
+    margin-top: var(--sp-16);
+    padding-block: var(--sp-12) var(--sp-6);
+    font-size: var(--fs-sm);
+  }
+  .footer-grid {
+    display: grid;
+    gap: var(--sp-8);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+  .footer-brand {
+    font-weight: 700;
+    font-size: var(--fs-base);
+    margin-bottom: var(--sp-1);
+  }
+  .footer-tag {
+    color: var(--c-text-muted);
+  }
+  .footer-disclosure {
+    color: var(--c-text-muted);
+    max-width: 36rem;
+  }
+  .footer-heading {
+    font-size: var(--fs-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--c-text-muted);
+    margin-bottom: var(--sp-3);
+  }
+  .site-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .site-footer li {
+    margin-bottom: var(--sp-2);
+  }
+  .footer-bottom {
+    margin-top: var(--sp-8);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--c-border);
+    color: var(--c-text-muted);
+  }
+</style>

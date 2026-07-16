@@ -1,0 +1,46 @@
+---
+/**
+ * Table of contents — built from headings passed by the template.
+ */
+interface Props {
+  headings: { id: string; text: string }[];
+}
+
+const { headings } = Astro.props;
+---
+
+<nav class="toc" aria-labelledby="toc-heading">
+  <p id="toc-heading" class="toc-title">In this guide</p>
+  <ol>
+    {
+      headings.map((h) => (
+        <li>
+          <a href={`#${h.id}`} class="plausible-event-name=toc_jump" data-heading={h.id}>
+            {h.text}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .toc {
+    background: var(--c-surface-alt);
+    border-radius: var(--radius);
+    padding: var(--sp-4) var(--sp-6);
+    margin-block: var(--sp-4);
+    font-size: var(--fs-sm);
+  }
+  .toc-title {
+    font-weight: 700;
+    margin-bottom: var(--sp-2);
+  }
+  .toc ol {
+    margin: 0;
+    padding-left: var(--sp-4);
+  }
+  .toc li {
+    margin-bottom: var(--sp-1);
+  }
+</style>

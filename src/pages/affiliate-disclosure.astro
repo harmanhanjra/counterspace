@@ -1,0 +1,43 @@
+---
+import ProseLayout from '@layouts/ProseLayout.astro';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Affiliate disclosure', href: '/affiliate-disclosure/' },
+];
+---
+
+<ProseLayout
+  title="Affiliate Disclosure"
+  description="How CounterSpace makes money: affiliate commissions, what they cost you (nothing), and how they never influence our picks."
+  path="/affiliate-disclosure/"
+  crumbs={crumbs}
+>
+  <p>
+    CounterSpace is reader-supported. When you click a link to a retailer on
+    this site and make a purchase, we may earn an affiliate commission. This
+    comes at <strong>no additional cost to you</strong> — prices are the same
+    whether you use our link or not.
+  </p>
+
+  <h2>Programs we participate in</h2>
+  <p>
+    We participate in affiliate programs including the Amazon Services LLC
+    Associates Program, an affiliate advertising program designed to provide a
+    means for sites to earn advertising fees by advertising and linking to
+    Amazon.com. <em>[Complete this list with every joined program before launch
+    — Amazon requires this exact identification statement; verify current
+    required wording in the Associates Operating Agreement.]</em>
+  </p>
+
+  <h2>How commissions affect our content</h2>
+  <ul>
+    <li>Picks are chosen and ranked <em>before</em> monetization is mapped.</li>
+    <li>We recommend products with no affiliate program when they're the right answer.</li>
+    <li>We tell you who should <em>skip</em> every product we recommend.</li>
+    <li>Affiliate links are marked with <code>rel="sponsored"</code> and disclosed on every page that carries them.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <p>Ask us anytime via the <a href="/contact/">contact page</a>.</p>
+</ProseLayout>

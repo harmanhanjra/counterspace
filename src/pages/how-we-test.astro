@@ -1,0 +1,78 @@
+---
+import ProseLayout from '@layouts/ProseLayout.astro';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'How we test', href: '/how-we-test/' },
+];
+---
+
+<ProseLayout
+  title="How We Test"
+  description="Our testing methodology: how CounterSpace measures footprint, clearance, capacity, and real-world performance — and what we do when we haven't tested something ourselves."
+  path="/how-we-test/"
+  crumbs={crumbs}
+>
+  <p>
+    Every recommendation on this site follows the same rules. This page is the
+    contract between us and you.
+  </p>
+
+  <h2>What we measure ourselves</h2>
+  <ul>
+    <li>
+      <strong>Counter footprint:</strong> width × depth at the widest point,
+      including handles, knobs, and cord exit — not the manufacturer's base
+      dimensions.
+    </li>
+    <li>
+      <strong>Required clearance:</strong> the space the manual demands around
+      the unit, added to the footprint to give "real occupied space."
+    </li>
+    <li>
+      <strong>Usable capacity:</strong> verified by water fill or basket
+    measurement, because label capacity is frequently optimistic.
+    </li>
+    <li><strong>Weight:</strong> as shipped, measured on a calibrated scale.</li>
+    <li>
+      <strong>Noise:</strong> measured at 3 feet with a sound meter, reported in
+      dB — relevant when you share walls.
+    </li>
+  </ul>
+
+  <h2>When we haven't tested something</h2>
+  <p>
+    We say so, plainly. Claims we haven't verified first-hand are attributed to
+    their source (manufacturer manuals, certification listings) in a visible
+    "Source notes" box. We never present synthesis as testing.
+  </p>
+
+  <h2>How picks are chosen</h2>
+  <ol>
+    <li>We define the small-kitchen use case first (space, people fed, power constraints).</li>
+    <li>We shortlist on measured footprint-to-capacity ratio.</li>
+    <li>Picks are ranked editorially, then monetization is mapped afterward. Commission never changes an order.</li>
+    <li>Every "best" pick includes who should <em>skip</em> it.</li>
+  </ol>
+
+  <h2>Ratings</h2>
+  <p>
+    We don't publish star ratings, and we don't mark up ratings for search
+    engines. A five-point scale hides more than it reveals; "buy if / skip if"
+    is more honest.
+  </p>
+
+  <h2>Corrections and updates</h2>
+  <p>
+    Product facts carry a "verified on" date. When we correct an error, the
+    correction is logged on our <a href="/editorial-policy/">editorial policy</a>
+    page. "Updated" dates reflect substantive changes only — we don't bump dates
+    to look fresh.
+  </p>
+
+  <h2>How we make money</h2>
+  <p>
+    Affiliate commissions, disclosed on every page that contains an affiliate
+    link. Full details: <a href="/affiliate-disclosure/">affiliate disclosure</a>.
+  </p>
+</ProseLayout>

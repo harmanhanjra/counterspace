@@ -1,0 +1,52 @@
+---
+import type { MerchantLink } from '@lib/types';
+
+/**
+ * Affiliate CTA button.
+ * - Non-Amazon merchants route through /go/{slug} (Worker redirect, tracked).
+ * - Amazon links use the direct tagged URL — Amazon ToS prohibits cloaked
+ *   links. VERIFY current ToS before launch; do not route Amazon via /go/.
+ * - rel="sponsored noopener" on every affiliate anchor.
+ * - Emits a Plausible custom event via data attrs (tagged-events script).
+ */
+interface Props {
+  link: MerchantLink;
+  productSlug: string;
+  position: 'table' | 'inline' | 'verdict-box';
+  label?: string;
+}
+
+const { link, productSlug, position, label } = Astro.props;
+const isAmazon = link.merchant.toLowerCase() === 'amazon';
+const href = isAmazon && link.directUrl ? link.directUrl : `/go/${link.goSlug}`;
+const unavailable = link.status !== 'active';
+---
+
+{
+  unavailable ? (
+    <p class="cta-unavailable">
+      Currently unavailable at {link.merchant} — see alternatives below.
+    </p>
+  ) : (
+    <a
+      href={href}
+      rel="sponsored noopener"
+      target="_blank"
+      class="btn btn--primary plausible-event-name=affiliate_click"
+      data-merchant={link.merchant}
+      data-product={productSlug}
+      data-position={position}
+    >
+      {label ?? `Check price at ${link.merchant}`}
+      <span class="sr-only">(opens in a new tab; affiliate link)</span>
+    </a>
+  )
+}
+
+<style>
+  .cta-unavailable {
+    font-size: var(--fs-sm);
+    color: var(--c-text-muted);
+    font-style: italic;
+  }
+</style>

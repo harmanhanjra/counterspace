@@ -1,0 +1,7 @@
+# CounterSpace robots.txt
+User-agent: *
+Allow: /
+Disallow: /search/
+Disallow: /go/
+
+Sitemap: https://counterspace.example.com/sitemap-index.xml

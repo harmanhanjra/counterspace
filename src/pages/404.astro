@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="This page doesn't exist — but the reviews do."
+  path="/404/"
+  noindex={true}
+>
+  <div class="container notfound">
+    <h1>404 — this page isn't here</h1>
+    <p>
+      Like a stand mixer in a studio apartment, whatever you were looking for
+      doesn't fit at this address.
+    </p>
+    <ul>
+      <li><a href="/">Go to the homepage</a></li>
+      <li><a href="/appliances/">Browse appliance reviews</a></li>
+      <li><a href="/search/">Search the site</a></li>
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding-block: var(--sp-16);
+  }
+</style>

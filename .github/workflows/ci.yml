@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run check
+      - name: Build (includes Pagefind index)
+        run: npm run build
+      - name: Internal link check
+        run: npm run lint:links
+
+  # Weekly external/affiliate link health (separate from build)
+  link-health:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check merchant links
+        run: echo "TODO wire to Sanity merchantLink docs once CMS is connected"
+
+# Add once repo is on GitHub:
+# on.schedule: [{ cron: '0 6 * * 1' }]  # Monday 06:00 UTC link health

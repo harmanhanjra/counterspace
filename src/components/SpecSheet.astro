@@ -1,0 +1,87 @@
+---
+import type { Product } from '@lib/types';
+
+/**
+ * Spec sheet rendered from structured CMS fields — never free-typed.
+ * Shows verification date + source per editorial policy.
+ */
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const rows: [string, string | undefined][] = [
+  ['Brand', product.brand],
+  ['External dimensions', product.specs.dimensions],
+  ['Counter footprint', product.footprintSqIn ? `${product.footprintSqIn} sq in` : undefined],
+  ['Weight', product.specs.weightLbs ? `${product.specs.weightLbs} lb` : undefined],
+  ['Wattage', product.specs.wattage ? `${product.specs.wattage} W` : undefined],
+  ['Capacity', product.specs.capacity],
+  ['Measured noise', product.specs.noiseDb ? `${product.specs.noiseDb} dB` : undefined],
+  ['Ventilation note', product.ventilationNote],
+];
+---
+
+<section class="spec-sheet" aria-labelledby={`specs-${product.slug}`}>
+  <h3 id={`specs-${product.slug}`}>Key specs: {product.name}</h3>
+  <dl>
+    {
+      rows
+        .filter(([, v]) => v)
+        .map(([label, value]) => (
+          <div class="row">
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))
+    }
+  </dl>
+  {
+    product.factsVerifiedDate && (
+      <p class="verified">
+        Specs verified {product.factsVerifiedDate}
+        {product.verificationSource && ` against ${product.verificationSource}`}.
+      </p>
+    )
+  }
+</section>
+
+<style>
+  .spec-sheet {
+    background: var(--c-surface-alt);
+    border-radius: var(--radius);
+    padding: var(--sp-4) var(--sp-6);
+    margin-block: var(--sp-6);
+  }
+  .spec-sheet h3 {
+    margin-top: 0;
+    font-size: var(--fs-base);
+  }
+  dl {
+    margin: 0;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding-block: var(--sp-2);
+    border-bottom: 1px solid var(--c-border);
+    font-size: var(--fs-sm);
+  }
+  .row:last-of-type {
+    border-bottom: none;
+  }
+  dt {
+    color: var(--c-text-muted);
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+  }
+  .verified {
+    font-size: 0.75rem;
+    color: var(--c-text-muted);
+    margin: var(--sp-2) 0 0;
+  }
+</style>

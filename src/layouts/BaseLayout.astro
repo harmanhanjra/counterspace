@@ -1,0 +1,56 @@
+---
+import '@styles/global.css';
+import { SITE } from '@lib/site';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** site-relative canonical path, e.g. /appliances/air-fryers/ */
+  path: string;
+  /** JSON-LD objects to embed */
+  schemas?: object[];
+  noindex?: boolean;
+  ogImage?: string;
+}
+
+const { title, description, path, schemas = [], noindex = false, ogImage } = Astro.props;
+const canonical = new URL(path, SITE.url).toString();
+const fullTitle = path === '/' ? `${SITE.name} — ${SITE.tagline}` : `${title} — ${SITE.name}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, SITE.url).toString()} />}
+
+    {schemas.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+    <!-- Plausible: enable by setting the real domain; deferred + cookieless -->
+    <!-- <script defer data-domain="counterspace.example.com" src="https://plausible.io/js/script.outbound-links.tagged-events.js"></script> -->
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

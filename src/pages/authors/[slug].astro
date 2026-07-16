@@ -1,0 +1,52 @@
+---
+import ProseLayout from '@layouts/ProseLayout.astro';
+import { demoAuthor } from '@lib/demo-data';
+
+/**
+ * Author page template. With Sanity connected this becomes
+ * getStaticPaths() over author documents.
+ */
+export function getStaticPaths() {
+  return [{ params: { slug: 'editorial-team' } }];
+}
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Authors', href: '/authors/' },
+  { label: demoAuthor.name, href: `/authors/${demoAuthor.slug}/` },
+];
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: demoAuthor.name,
+    jobTitle: demoAuthor.role,
+  },
+};
+---
+
+<ProseLayout
+  title={demoAuthor.name}
+  description={`Articles and testing history by ${demoAuthor.name} at CounterSpace.`}
+  path={`/authors/${demoAuthor.slug}/`}
+  crumbs={crumbs}
+  extraSchemas={[personSchema]}
+>
+  <p>
+    <em
+      >[PLACEHOLDER — replace with a real named author before launch: photo,
+      credentials, what they've personally tested, and profile links. E-E-A-T
+      depends on this page being real.]</em
+    >
+  </p>
+  <h2>Recent articles</h2>
+  <ul>
+    <li>
+      <a href="/appliances/air-fryers/best-compact-air-fryers/"
+        >The best compact air fryers for small kitchens</a
+      >
+    </li>
+  </ul>
+</ProseLayout>

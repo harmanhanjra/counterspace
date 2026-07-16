@@ -1,0 +1,27 @@
+---
+import ProseLayout from '@layouts/ProseLayout.astro';
+import { demoAuthor } from '@lib/demo-data';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Authors', href: '/authors/' },
+];
+---
+
+<ProseLayout
+  title="Our Authors"
+  description="The people who research, measure, and write CounterSpace reviews."
+  path="/authors/"
+  crumbs={crumbs}
+>
+  <p>
+    Every page on this site has a named, accountable author. Bios, credentials,
+    and testing history live here.
+  </p>
+  <ul>
+    <li>
+      <a href={`/authors/${demoAuthor.slug}/`}>{demoAuthor.name}</a> —
+      {demoAuthor.role}
+    </li>
+  </ul>
+</ProseLayout>

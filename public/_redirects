@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects
+# Content redirects are managed in the CMS `redirect` documents and
+# regenerated into this file at build time (see scripts/build-redirects).
+# Format: /old-path /new-path 301

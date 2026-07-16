@@ -1,0 +1,45 @@
+---
+import type { Product } from '@lib/types';
+
+/**
+ * Alternatives strip — "also consider" products at the end of reviews,
+ * and the fallback surface when a pick goes out of stock.
+ */
+interface Props {
+  products: { product: Product; note: string; path?: string }[];
+}
+
+const { products } = Astro.props;
+---
+
+<section class="alternatives" aria-labelledby="alt-heading">
+  <h2 id="alt-heading">Also consider</h2>
+  <ul>
+    {
+      products.map((a) => (
+        <li>
+          <strong>{a.path ? <a href={a.path}>{a.product.name}</a> : a.product.name}</strong>
+          <span class="note"> — {a.note}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .alternatives {
+    border-top: 1px solid var(--c-border);
+    margin-top: var(--sp-8);
+    padding-top: var(--sp-4);
+  }
+  .alternatives ul {
+    list-style: none;
+    padding: 0;
+  }
+  .alternatives li {
+    padding-block: var(--sp-2);
+  }
+  .note {
+    color: var(--c-text-muted);
+  }
+</style>

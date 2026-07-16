@@ -1,0 +1,45 @@
+---
+/**
+ * Evidence box — "what we measured / how we know".
+ * Distinguishes tested claims from cited claims per editorial policy.
+ */
+interface Props {
+  title?: string;
+  /** 'tested' = first-party measurement; 'cited' = attributed external source */
+  kind: 'tested' | 'cited';
+}
+
+const { title, kind } = Astro.props;
+const heading = title ?? (kind === 'tested' ? 'What we measured' : 'Source notes');
+---
+
+<aside class:list={['evidence', `evidence--${kind}`]} aria-label={heading}>
+  <p class="evidence-heading">
+    <span aria-hidden="true">{kind === 'tested' ? '📏' : '🔎'}</span>
+    {heading}
+  </p>
+  <div class="evidence-body">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .evidence {
+    border-left: 4px solid var(--c-accent);
+    background: var(--c-surface);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: var(--sp-4);
+    margin-block: var(--sp-6);
+    font-size: var(--fs-sm);
+  }
+  .evidence--cited {
+    border-left-color: var(--c-text-muted);
+  }
+  .evidence-heading {
+    font-weight: 700;
+    margin-bottom: var(--sp-2);
+  }
+  .evidence-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+/**
+ * Buy if / Skip if — the honest-recommendation component.
+ */
+interface Props {
+  buyIf: string[];
+  skipIf: string[];
+}
+
+const { buyIf, skipIf } = Astro.props;
+---
+
+<div class="buyskip">
+  <div class="panel buy">
+    <h4>Buy it if…</h4>
+    <ul>
+      {buyIf.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+  <div class="panel skip">
+    <h4>Skip it if…</h4>
+    <ul>
+      {skipIf.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .buyskip {
+    display: grid;
+    gap: var(--sp-4);
+    grid-template-columns: 1fr;
+    margin-block: var(--sp-4);
+  }
+  @media (min-width: 768px) {
+    .buyskip {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .panel {
+    border-radius: var(--radius);
+    padding: var(--sp-4);
+    border: 1px solid var(--c-border);
+  }
+  .buy {
+    background: color-mix(in srgb, var(--c-pro) 6%, var(--c-surface));
+  }
+  .skip {
+    background: color-mix(in srgb, var(--c-con) 6%, var(--c-surface));
+  }
+  .panel h4 {
+    margin: 0 0 var(--sp-2);
+    font-size: var(--fs-base);
+  }
+  .buy h4 {
+    color: var(--c-pro);
+  }
+  .skip h4 {
+    color: var(--c-con);
+  }
+  .panel ul {
+    margin: 0;
+    padding-left: var(--sp-4);
+  }
+</style>

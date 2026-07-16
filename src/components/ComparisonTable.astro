@@ -1,0 +1,124 @@
+---
+import type { Pick } from '@lib/types';
+import AffiliateCta from './AffiliateCta.astro';
+
+/**
+ * Responsive comparison table.
+ * Desktop: real <table> (screen-reader friendly).
+ * Mobile: same markup collapses into stacked cards via CSS — no duplicate DOM.
+ * Footprint (sq in) is our signature column.
+ */
+interface Props {
+  picks: Pick[];
+  caption: string;
+}
+
+const { picks, caption } = Astro.props;
+---
+
+<div class="table-wrap">
+  <table class="compare">
+    <caption>{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Pick</th>
+        <th scope="col">Product</th>
+        <th scope="col">Counter footprint</th>
+        <th scope="col">Capacity</th>
+        <th scope="col">Weight</th>
+        <th scope="col">Where to buy</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        picks.map((p) => (
+          <tr>
+            <td data-label="Pick">
+              <span class="award">{p.awardLabel}</span>
+            </td>
+            <th scope="row" data-label="Product">
+              {p.reviewPath ? <a href={p.reviewPath}>{p.product.name}</a> : p.product.name}
+            </th>
+            <td data-label="Counter footprint">
+              {p.product.footprintSqIn ? `${p.product.footprintSqIn} sq in` : '—'}
+              {p.product.specs.dimensions && (
+                <span class="dim">({p.product.specs.dimensions})</span>
+              )}
+            </td>
+            <td data-label="Capacity">{p.product.specs.capacity ?? '—'}</td>
+            <td data-label="Weight">
+              {p.product.specs.weightLbs ? `${p.product.specs.weightLbs} lb` : '—'}
+            </td>
+            <td data-label="Where to buy">
+              {p.product.merchantLinks[0] && (
+                <AffiliateCta
+                  link={p.product.merchantLinks[0]}
+                  productSlug={p.product.slug}
+                  position="table"
+                  label={`See at ${p.product.merchantLinks[0].merchant}`}
+                />
+              )}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .table-wrap {
+    margin-block: var(--sp-6);
+  }
+  caption {
+    text-align: left;
+    font-weight: 600;
+    padding-bottom: var(--sp-3);
+  }
+  .award {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--c-accent-strong);
+  }
+  .dim {
+    display: block;
+    color: var(--c-text-muted);
+    font-size: 0.75rem;
+  }
+
+  /* Mobile: collapse to cards */
+  @media (max-width: 767px) {
+    thead {
+      position: absolute;
+      clip: rect(0 0 0 0);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    tr {
+      display: block;
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius);
+      margin-bottom: var(--sp-4);
+      padding: var(--sp-4);
+    }
+    td,
+    th[scope='row'] {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--sp-4);
+      border: none;
+      padding: var(--sp-2) 0;
+      background: none;
+      text-align: right;
+    }
+    td::before,
+    th[scope='row']::before {
+      content: attr(data-label);
+      font-weight: 600;
+      color: var(--c-text-muted);
+      text-align: left;
+    }
+  }
+</style>

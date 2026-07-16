@@ -1,0 +1,66 @@
+---
+/**
+ * Card for hubs/homepage — links to a cluster, guide, or review.
+ * Omit `href` for announced-but-unpublished content (renders unlinked).
+ */
+interface Props {
+  title: string;
+  href?: string;
+  description: string;
+  eyebrow?: string;
+}
+
+const { title, href, description, eyebrow } = Astro.props;
+---
+
+<article class="card">
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+  <p class="desc">{description}</p>
+</article>
+
+<style>
+  .card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-6);
+    transition: box-shadow 0.15s ease;
+  }
+  .card:hover {
+    box-shadow: var(--shadow);
+  }
+  .eyebrow {
+    font-size: var(--fs-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--c-accent-strong);
+    font-weight: 600;
+    margin-bottom: var(--sp-1);
+  }
+  .card h3 {
+    margin: 0 0 var(--sp-2);
+    font-size: var(--fs-md);
+  }
+  .card h3 a {
+    text-decoration: none;
+    color: var(--c-text);
+  }
+  .card h3 a:hover {
+    color: var(--c-accent-strong);
+  }
+  .card h3 a::after {
+    /* whole-card click target */
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .card {
+    position: relative;
+  }
+  .desc {
+    color: var(--c-text-muted);
+    font-size: var(--fs-sm);
+    margin: 0;
+  }
+</style>

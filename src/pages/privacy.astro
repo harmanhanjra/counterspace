@@ -1,0 +1,50 @@
+---
+import ProseLayout from '@layouts/ProseLayout.astro';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Privacy policy', href: '/privacy/' },
+];
+---
+
+<ProseLayout
+  title="Privacy Policy"
+  description="What data CounterSpace collects (very little), how it's used, and your rights."
+  path="/privacy/"
+  crumbs={crumbs}
+>
+  <p><em>[TEMPLATE — have counsel review before launch. Effective date: TBD.]</em></p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li>
+      <strong>Analytics:</strong> we use privacy-focused, cookieless analytics
+      (aggregate page views, referrers, outbound clicks). No personal profiles,
+      no cross-site tracking, no advertising identifiers.
+    </li>
+    <li>
+      <strong>Newsletter:</strong> if you subscribe, we store your email address
+      with our email provider solely to send the newsletter. Unsubscribe links
+      are in every email.
+    </li>
+    <li>
+      <strong>Contact:</strong> messages you send us are kept only as long as
+      needed to respond.
+    </li>
+  </ul>
+
+  <h2>Affiliate links</h2>
+  <p>
+    When you click a retailer link, the retailer or its affiliate network may
+    set cookies on their own domains to attribute the sale. That processing is
+    governed by their privacy policies, linked from our
+    <a href="/affiliate-disclosure/">affiliate disclosure</a>.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    You may request access to or deletion of any personal data we hold (email
+    subscriptions, contact messages) via the <a href="/contact/">contact page</a>.
+    California residents: we do not sell personal information.
+  </p>
+</ProseLayout>

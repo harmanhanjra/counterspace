@@ -1,0 +1,53 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Card from '@components/Card.astro';
+import { breadcrumbSchema } from '@lib/schema';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Guides', href: '/guides/' },
+];
+---
+
+<BaseLayout
+  title="Small-Kitchen Guides"
+  description="Buying guides and how-tos for small kitchens: first-apartment checklists, no-vent-hood cooking, and renter-friendly upgrades."
+  path="/guides/"
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <div class="container container--wide">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>Small-kitchen guides</h1>
+    <p class="intro">
+      No products pushed here — just answers to the problems small kitchens
+      actually have.
+    </p>
+    <div class="card-grid">
+      <Card
+        title="First-apartment kitchen checklist"
+        href="/guides/first-apartment-kitchen-checklist/"
+        eyebrow="Guide"
+        description="What you actually need — and the popular items that waste money and space."
+      />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .intro {
+    max-width: var(--content-width);
+    color: var(--c-text-muted);
+  }
+  .card-grid {
+    display: grid;
+    gap: var(--sp-4);
+    grid-template-columns: 1fr;
+    margin-block: var(--sp-6) var(--sp-8);
+  }
+  @media (min-width: 768px) {
+    .card-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

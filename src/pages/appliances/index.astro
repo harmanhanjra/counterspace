@@ -1,0 +1,81 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Card from '@components/Card.astro';
+import { breadcrumbSchema } from '@lib/schema';
+
+/**
+ * Category hub template — /appliances/
+ * When Sanity is connected, intro + clusters come from the hubPage document.
+ */
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Appliances', href: '/appliances/' },
+];
+---
+
+<BaseLayout
+  title="Small-Space Kitchen Appliances"
+  description="Appliance reviews and comparisons for small kitchens: air fryers, induction burners, toaster ovens, and coffee makers measured for real counters."
+  path="/appliances/"
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <div class="container container--wide">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>Small-space kitchen appliances</h1>
+    <div class="hub-intro">
+      <p>
+        Every appliance we review is measured for its real counter footprint —
+        including the clearance manufacturers require but rarely advertise. If
+        your kitchen is under 100 square feet, the wrong 14-inch appliance costs
+        you a third of your prep space.
+      </p>
+      <p>
+        Start with the category that matches what you cook most. Each hub below
+        has a full comparison, individual reviews, and a sizing guide.
+      </p>
+    </div>
+
+    <div class="card-grid">
+      <Card
+        title="Air fryers"
+        href="/appliances/air-fryers/"
+        eyebrow="Cluster"
+        description="Compact models compared by footprint, capacity, and clearance needs."
+      />
+      <Card
+        title="Induction burners"
+        eyebrow="Coming soon"
+        description="Portable induction for apartments — no vent hood required."
+      />
+      <Card
+        title="Toaster ovens"
+        eyebrow="Coming soon"
+        description="The do-everything box, if you pick the right size."
+      />
+      <Card
+        title="Coffee makers"
+        eyebrow="Coming soon"
+        description="Small-footprint brewing without sacrificing the cup."
+      />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .hub-intro {
+    max-width: var(--content-width);
+    color: var(--c-text-muted);
+  }
+  .card-grid {
+    display: grid;
+    gap: var(--sp-4);
+    grid-template-columns: 1fr;
+    margin-block: var(--sp-6) var(--sp-8);
+  }
+  @media (min-width: 768px) {
+    .card-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

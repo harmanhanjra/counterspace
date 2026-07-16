@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { breadcrumbSchema } from '@lib/schema';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Storage & organization', href: '/storage-and-organization/' },
+];
+---
+
+<BaseLayout
+  title="Storage & Organization for Small Kitchens"
+  description="Renter-friendly ways to multiply usable kitchen space without drilling. Reviews coming soon."
+  path="/storage-and-organization/"
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <div class="container container--wide">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>Storage &amp; organization</h1>
+    <p>
+      Storage coverage is in testing now. Meanwhile, start with our
+      <a href="/appliances/">small-space appliance reviews</a>.
+    </p>
+  </div>
+</BaseLayout>

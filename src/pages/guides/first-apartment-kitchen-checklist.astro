@@ -1,0 +1,56 @@
+---
+import ProseLayout from '@layouts/ProseLayout.astro';
+import FaqAccordion from '@components/FaqAccordion.astro';
+import NewsletterForm from '@components/NewsletterForm.astro';
+import { faqSchema } from '@lib/schema';
+import { demoAuthor } from '@lib/demo-data';
+
+/**
+ * GUIDE TEMPLATE — informational intent, no product pushing.
+ * ⚠ Placeholder body content until real editorial is written.
+ */
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Guides', href: '/guides/' },
+  {
+    label: 'First-apartment kitchen checklist',
+    href: '/guides/first-apartment-kitchen-checklist/',
+  },
+];
+
+const faqs = [
+  {
+    question: 'What kitchen gear should I buy first for an apartment?',
+    answer:
+      'Placeholder answer rendered from the guide document — replaced by real editorial content before launch.',
+  },
+];
+---
+
+<ProseLayout
+  title="First-Apartment Kitchen Checklist"
+  description="Everything you actually need for a first apartment kitchen — and the popular items that waste money and counter space. Placeholder draft."
+  path="/guides/first-apartment-kitchen-checklist/"
+  crumbs={crumbs}
+  author={demoAuthor}
+  datePublished="2026-07-16"
+  dateModified="2026-07-16"
+  extraSchemas={[faqSchema(faqs)]}
+>
+  <p>
+    <em
+      >⚠ Placeholder draft demonstrating the guide template. Informational pages
+      carry no affiliate CTAs above the fold and link contextually to
+      comparisons only where genuinely useful.</em
+    >
+  </p>
+
+  <h2>The essentials (placeholder)</h2>
+  <p>Placeholder section content.</p>
+
+  <h2>What to skip (placeholder)</h2>
+  <p>Placeholder section content.</p>
+
+  <FaqAccordion faqs={faqs} />
+  <NewsletterForm pageType="guide" />
+</ProseLayout>

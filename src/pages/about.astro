@@ -1,0 +1,38 @@
+---
+import ProseLayout from '@layouts/ProseLayout.astro';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+];
+---
+
+<ProseLayout
+  title="About CounterSpace"
+  description="Who we are, why we only cover small kitchens, and how this site is run."
+  path="/about/"
+  crumbs={crumbs}
+>
+  <p>
+    CounterSpace exists because almost every kitchen-gear review is written for
+    a kitchen with unlimited counter space, a vent hood, and a walk-in pantry.
+    Ours aren't. We review gear for kitchens under 100 square feet — apartments,
+    rentals, small homes — where every square inch of counter has to be earned.
+  </p>
+
+  <h2>Who runs this site</h2>
+  <p>
+    <em>[Replace before launch: real founder/editor bios with names, photos,
+    credentials, and links — anonymous review sites don't deserve trust and
+    don't earn it from search engines either. See <a href="/authors/">authors</a>.]</em>
+  </p>
+
+  <h2>How we work</h2>
+  <p>
+    Our <a href="/how-we-test/">testing methodology</a> explains what we measure
+    and how picks are chosen. Our <a href="/affiliate-disclosure/">affiliate
+    disclosure</a> explains how we make money. Our
+    <a href="/editorial-policy/">editorial policy</a> covers corrections and
+    updates.
+  </p>
+</ProseLayout>

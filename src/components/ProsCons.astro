@@ -1,0 +1,73 @@
+---
+import type { ProsCons } from '@lib/types';
+
+interface Props {
+  prosCons: ProsCons;
+}
+
+const { prosCons } = Astro.props;
+---
+
+<div class="proscons">
+  <div class="col pros">
+    <h4>Pros</h4>
+    <ul>
+      {prosCons.pros.map((p) => <li>{p}</li>)}
+    </ul>
+  </div>
+  <div class="col cons">
+    <h4>Cons</h4>
+    <ul>
+      {prosCons.cons.map((c) => <li>{c}</li>)}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .proscons {
+    display: grid;
+    gap: var(--sp-4);
+    grid-template-columns: 1fr;
+    margin-block: var(--sp-4);
+  }
+  @media (min-width: 768px) {
+    .proscons {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .col {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    padding: var(--sp-4);
+  }
+  .col h4 {
+    margin: 0 0 var(--sp-2);
+    font-size: var(--fs-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .pros h4 {
+    color: var(--c-pro);
+  }
+  .cons h4 {
+    color: var(--c-con);
+  }
+  .col ul {
+    margin: 0;
+    padding-left: var(--sp-4);
+  }
+  .col li {
+    margin-bottom: var(--sp-1);
+  }
+  .pros li::marker {
+    content: '+ ';
+    color: var(--c-pro);
+    font-weight: 700;
+  }
+  .cons li::marker {
+    content: '− ';
+    color: var(--c-con);
+    font-weight: 700;
+  }
+</style>

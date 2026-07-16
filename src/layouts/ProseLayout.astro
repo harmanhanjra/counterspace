@@ -1,0 +1,67 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Byline from '@components/Byline.astro';
+import { breadcrumbSchema, articleSchema, type Crumb, type AuthorInfo } from '@lib/schema';
+
+/**
+ * Prose layout — guides, informational articles, and utility pages.
+ * Pass `author`/dates for articles; omit them for legal/utility pages.
+ */
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  crumbs: Crumb[];
+  author?: AuthorInfo & { role?: string };
+  datePublished?: string;
+  dateModified?: string;
+  extraSchemas?: object[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  crumbs,
+  author,
+  datePublished,
+  dateModified,
+  extraSchemas = [],
+  noindex = false,
+} = Astro.props;
+
+const schemas: object[] = [breadcrumbSchema(crumbs), ...extraSchemas];
+if (author && datePublished && dateModified) {
+  schemas.push(
+    articleSchema({ headline: title, description, path, datePublished, dateModified, author })
+  );
+}
+---
+
+<BaseLayout title={title} description={description} path={path} schemas={schemas} noindex={noindex}>
+  <article class="container prose">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>{title}</h1>
+    {
+      author && datePublished && dateModified && (
+        <Byline
+          authorName={author.name}
+          authorSlug={author.slug}
+          authorRole={author.role}
+          datePublished={datePublished}
+          dateModified={dateModified}
+        />
+      )
+    }
+    <slot />
+  </article>
+</BaseLayout>
+
+<style>
+  .prose :global(h2) {
+    border-bottom: 1px solid var(--c-border);
+    padding-bottom: var(--sp-2);
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+import ProseLayout from '@layouts/ProseLayout.astro';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Cookie policy', href: '/cookies/' },
+];
+---
+
+<ProseLayout
+  title="Cookie Policy"
+  description="CounterSpace sets no tracking cookies. Here's the full picture."
+  path="/cookies/"
+  crumbs={crumbs}
+>
+  <p><em>[TEMPLATE — have counsel review before launch.]</em></p>
+  <h2>Cookies we set</h2>
+  <p>
+    None for tracking. Our analytics are cookieless. If we introduce any
+    functional cookie (for example, a saved preference), it will be listed here
+    first.
+  </p>
+  <h2>Third-party cookies</h2>
+  <p>
+    Retailers you click through to may set cookies on their own domains for
+    order attribution. See our <a href="/affiliate-disclosure/">affiliate
+    disclosure</a> and each retailer's own policy.
+  </p>
+</ProseLayout>

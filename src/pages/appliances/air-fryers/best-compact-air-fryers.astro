@@ -1,0 +1,123 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Disclosure from '@components/Disclosure.astro';
+import Byline from '@components/Byline.astro';
+import Toc from '@components/Toc.astro';
+import VerdictBox from '@components/VerdictBox.astro';
+import ComparisonTable from '@components/ComparisonTable.astro';
+import ProsCons from '@components/ProsCons.astro';
+import BuySkip from '@components/BuySkip.astro';
+import EvidenceBox from '@components/EvidenceBox.astro';
+import FaqAccordion from '@components/FaqAccordion.astro';
+import NewsletterForm from '@components/NewsletterForm.astro';
+import { breadcrumbSchema, articleSchema, faqSchema, itemListSchema } from '@lib/schema';
+import { demoPicks, demoFaqs, demoAuthor } from '@lib/demo-data';
+
+/**
+ * COMPARISON TEMPLATE — the money page.
+ * First viewport: H1 → disclosure → verdict box (pick, why, who should skip).
+ * ⚠ Rendered with placeholder demo data until Sanity is connected.
+ */
+const path = '/appliances/air-fryers/best-compact-air-fryers/';
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Appliances', href: '/appliances/' },
+  { label: 'Air fryers', href: '/appliances/air-fryers/' },
+  { label: 'Best compact air fryers', href: path },
+];
+const datePublished = '2026-07-16';
+const dateModified = '2026-07-16';
+
+const schemas = [
+  breadcrumbSchema(crumbs),
+  articleSchema({
+    headline: 'The Best Compact Air Fryers for Small Kitchens',
+    description:
+      'We measured the real counter footprint and clearance needs of compact air fryers. These are the ones worth your space — and the ones to skip.',
+    path,
+    datePublished,
+    dateModified,
+    author: demoAuthor,
+  }),
+  faqSchema(demoFaqs),
+  itemListSchema(
+    demoPicks.map((p) => ({
+      name: p.product.name,
+      path: p.reviewPath ?? path,
+    }))
+  ),
+];
+
+const tocHeadings = [
+  { id: 'comparison', text: 'Compare all picks' },
+  { id: 'picks', text: 'The picks in detail' },
+  { id: 'methodology', text: 'How we chose' },
+  { id: 'faq-heading', text: 'FAQ' },
+];
+---
+
+<BaseLayout
+  title="Best Compact Air Fryers for Small Kitchens"
+  description="We measured the real counter footprint and clearance needs of compact air fryers. These are the ones worth your space — and the ones to skip."
+  path={path}
+  schemas={schemas}
+>
+  <article class="container">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>The best compact air fryers for small kitchens</h1>
+    <Byline
+      authorName={demoAuthor.name}
+      authorSlug={demoAuthor.slug}
+      authorRole={demoAuthor.role}
+      datePublished={datePublished}
+      dateModified={dateModified}
+    />
+    <Disclosure />
+
+    <VerdictBox picks={demoPicks} />
+
+    <Toc headings={tocHeadings} />
+
+    <p>
+      <em
+        >⚠ Placeholder content: product names, specs, and links on this page are
+        illustrative template data, not verified reviews.</em
+      >
+    </p>
+
+    <h2 id="comparison">Compare all picks</h2>
+    <ComparisonTable picks={demoPicks} caption="Compact air fryers, by measured counter footprint" />
+
+    <h2 id="picks">The picks in detail</h2>
+    {
+      demoPicks.map((p) => (
+        <section aria-labelledby={`pick-${p.product.slug}`}>
+          <h3 id={`pick-${p.product.slug}`}>
+            {p.awardLabel}: {p.product.name}
+          </h3>
+          <p>{p.rationale}</p>
+          <ProsCons prosCons={p.prosCons} />
+          <BuySkip buyIf={p.buyIf} skipIf={p.skipIf} />
+          {p.reviewPath && (
+            <p>
+              <a href={p.reviewPath}>Read the full review →</a>
+            </p>
+          )}
+        </section>
+      ))
+    }
+
+    <h2 id="methodology">How we chose</h2>
+    <EvidenceBox kind="tested" title="What we measured for this guide">
+      <p>
+        Placeholder methodology: footprint measured at the widest point including
+        handles and cord exit; clearance per manufacturer manual; capacity
+        verified with a water fill. See <a href="/how-we-test/">our full testing methodology</a>.
+      </p>
+    </EvidenceBox>
+
+    <FaqAccordion faqs={demoFaqs} />
+    <NewsletterForm pageType="comparison" />
+  </article>
+</BaseLayout>

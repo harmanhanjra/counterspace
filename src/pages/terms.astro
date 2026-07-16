@@ -1,0 +1,33 @@
+---
+import ProseLayout from '@layouts/ProseLayout.astro';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Terms of use', href: '/terms/' },
+];
+---
+
+<ProseLayout
+  title="Terms of Use"
+  description="Terms governing the use of CounterSpace."
+  path="/terms/"
+  crumbs={crumbs}
+>
+  <p><em>[TEMPLATE — have counsel review before launch.]</em></p>
+  <h2>Content</h2>
+  <p>
+    Content on this site is provided for general information. Product details
+    change; verify critical specifications with the manufacturer or retailer
+    before purchase.
+  </p>
+  <h2>No warranties</h2>
+  <p>
+    We work hard to be accurate (see our <a href="/editorial-policy/">editorial
+    policy</a>) but provide the site "as is" without warranties of any kind.
+  </p>
+  <h2>Intellectual property</h2>
+  <p>
+    Original text, measurements, and images are ours. Quote briefly with a link;
+    don't republish wholesale.
+  </p>
+</ProseLayout>
