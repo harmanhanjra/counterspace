@@ -5,17 +5,18 @@
  */
 interface Props {
   pageType?: string;
+  variant?: 'default' | 'dark';
 }
 
-const { pageType = 'unknown' } = Astro.props;
+const { pageType = 'unknown', variant = 'default' } = Astro.props;
 ---
 
-<aside class="newsletter" aria-labelledby="nl-heading">
-  <h2 id="nl-heading">The Small Kitchen Letter</h2>
-  <p>
-    One email a month: what we tested, what failed, and what's actually worth
-    your counter space. No spam, unsubscribe anytime.
-  </p>
+<aside class:list={['newsletter', `newsletter--${variant}`]} aria-labelledby="nl-heading">
+  <div class="newsletter-copy">
+    <p class="newsletter-label">The Small Kitchen Letter</p>
+    <h2 id="nl-heading">Useful reviews.<br />No inbox clutter.</h2>
+    <p>One email a month: what we tested, what failed, and what earned its space.</p>
+  </div>
   <form
     method="post"
     action="/api/subscribe"
@@ -29,7 +30,7 @@ const { pageType = 'unknown' } = Astro.props;
       name="email"
       required
       autocomplete="email"
-      placeholder="you@example.com"
+      placeholder="Email address"
     />
     <button type="submit" class="btn btn--primary">Subscribe</button>
   </form>
@@ -43,10 +44,31 @@ const { pageType = 'unknown' } = Astro.props;
     padding: var(--sp-6);
     margin-block: var(--sp-8);
   }
+  .newsletter--dark {
+    display: grid;
+    gap: var(--sp-8);
+    align-items: end;
+    margin-block: var(--sp-24) 0;
+    padding: clamp(2rem, 6vw, 4.5rem);
+    border: 0;
+    border-radius: 0;
+    color: #f8f3e9;
+    background: var(--c-forest);
+  }
+  .newsletter-label {
+    margin-bottom: var(--sp-3);
+    color: #e8b17b;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
   .newsletter h2 {
     margin-top: 0;
     font-size: var(--fs-md);
   }
+  .newsletter--dark h2 { color: #fffaf1; font-size: clamp(2.1rem, 4vw, 3.6rem); }
+  .newsletter--dark p:not(.newsletter-label) { max-width: 34rem; color: #cfdbd2; }
   .nl-form {
     display: flex;
     flex-wrap: wrap;
@@ -59,5 +81,11 @@ const { pageType = 'unknown' } = Astro.props;
     border-radius: var(--radius);
     font: inherit;
     min-height: 44px;
+  }
+  .newsletter--dark .nl-form { align-items: stretch; }
+  .newsletter--dark .nl-form input { border-color: #ffffff55; border-radius: 0; background: #fffaf1; }
+  .newsletter--dark .btn { border-radius: 0; }
+  @media (min-width: 768px) {
+    .newsletter--dark { grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr); }
   }
 </style>

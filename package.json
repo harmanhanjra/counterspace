@@ -11,8 +11,12 @@
     "lint:links": "node scripts/check-internal-links.mjs"
   },
   "dependencies": {
+    "@astrojs/react": "^5.0.0",
     "@astrojs/sitemap": "^3.2.1",
-    "astro": "^5.1.0"
+    "astro": "^5.1.0",
+    "framer-motion": "^12.42.2",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",

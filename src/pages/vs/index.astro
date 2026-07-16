@@ -1,0 +1,53 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Card from '@components/Card.astro';
+import { breadcrumbSchema } from '@lib/schema';
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Head-to-head', href: '/vs/' },
+];
+---
+
+<BaseLayout
+  title="Head-to-Head Comparisons"
+  description="Two products, one winner per scenario. Direct comparisons for buyers stuck between two choices."
+  path="/vs/"
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <div class="container container--wide">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>Head-to-head comparisons</h1>
+    <p class="intro">
+      Already narrowed it to two? These pages name a winner for each real
+      situation — no "it depends" without an answer.
+    </p>
+    <div class="card-grid">
+      <Card
+        title="Example Compact 4Qt vs Slim 2Qt"
+        href="/vs/example-compact-4qt-vs-slim-2qt/"
+        eyebrow="Air fryers"
+        description="Placeholder versus page demonstrating the template."
+      />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .intro {
+    max-width: var(--content-width);
+    color: var(--c-text-muted);
+  }
+  .card-grid {
+    display: grid;
+    gap: var(--sp-4);
+    grid-template-columns: 1fr;
+    margin-block: var(--sp-6) var(--sp-8);
+  }
+  @media (min-width: 768px) {
+    .card-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

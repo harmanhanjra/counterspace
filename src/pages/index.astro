@@ -1,8 +1,16 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '@layouts/BaseLayout.astro';
-import Card from '@components/Card.astro';
+import MotionController from '@components/MotionController';
 import NewsletterForm from '@components/NewsletterForm.astro';
 import { SITE } from '@lib/site';
+
+import heroImage from '../assets/images/hero-small-kitchen.jpg';
+import applianceImage from '../assets/images/toaster-oven.jpg';
+import cookwareImage from '../assets/images/cast-iron.jpg';
+import storageImage from '../assets/images/kitchen-storage.jpg';
+import guideImage from '../assets/images/coffee-maker.jpg';
+import featuredImage from '../assets/images/featured-air-fryer.jpg';
 
 const schemas = [
   {
@@ -19,82 +27,276 @@ const schemas = [
     url: SITE.url,
   },
 ];
+
+const categories = [
+  {
+    title: 'Appliances',
+    href: '/appliances/',
+    description: 'Air fryers, toaster ovens, induction burners, and coffee makers sized for real counters.',
+    image: applianceImage,
+    alt: 'A compact oven open with a tray of croissants inside',
+    className: 'category-card--wide',
+  },
+  {
+    title: 'Cookware',
+    href: '/cookware/',
+    description: 'Pans and tools that cook well, store easily, and justify their footprint.',
+    image: cookwareImage,
+    alt: 'Food cooking in a cast-iron skillet',
+    className: '',
+  },
+  {
+    title: 'Storage',
+    href: '/storage-and-organization/',
+    description: 'Calmer cabinets, useful walls, and renter-friendly ways to find hidden space.',
+    image: storageImage,
+    alt: 'Open kitchen shelving with neatly arranged plates and serving pieces',
+    className: '',
+  },
+  {
+    title: 'Guides',
+    href: '/guides/',
+    description: 'Room-by-room advice for choosing less, measuring better, and avoiding expensive clutter.',
+    image: guideImage,
+    alt: 'A compact coffee maker set on a narrow wooden kitchen cart',
+    className: 'category-card--wide',
+  },
+];
+
+const latestStories = [
+  {
+    eyebrow: 'Buying guide',
+    title: 'Best compact air fryers',
+    href: '/appliances/air-fryers/best-compact-air-fryers/',
+    description: 'A practical shortlist built around capacity, clearance, and usable counter depth.',
+  },
+  {
+    eyebrow: 'Starting out',
+    title: 'The first-apartment kitchen checklist',
+    href: '/guides/first-apartment-kitchen-checklist/',
+    description: 'What earns a place on day one—and what can wait until you know how you cook.',
+  },
+  {
+    eyebrow: 'Category edit',
+    title: 'Coffee makers for small kitchens',
+    href: '/appliances/coffee-makers/',
+    description: 'Brewers that keep the morning ritual without surrendering the whole counter.',
+  },
+];
 ---
 
 <BaseLayout title={SITE.name} description={SITE.description} path="/" schemas={schemas}>
-  <div class="container container--wide">
-    <section class="hero">
-      <h1>Kitchen gear that earns its counter space</h1>
-      <p class="hero-sub">
-        Reviews and buying guides for kitchens under 100 square feet. We measure
-        real footprints, test in real apartments, and tell you what to skip.
-      </p>
-      <p class="hero-links">
-        <a href="/how-we-test/" class="btn btn--secondary">How we test</a>
-        <a href="/guides/first-apartment-kitchen-checklist/" class="btn btn--primary"
-          >First-apartment checklist</a
-        >
-      </p>
-    </section>
+  <MotionController client:idle />
 
-    <section aria-labelledby="browse-heading">
-      <h2 id="browse-heading">Browse by category</h2>
-      <div class="card-grid">
-        <Card
-          title="Small-space appliances"
-          href="/appliances/"
-          eyebrow="Category"
-          description="Air fryers, induction burners, toaster ovens, and coffee makers sized for real counters."
-        />
-        <Card
-          title="Cookware"
-          href="/cookware/"
-          eyebrow="Category"
-          description="Pans and nesting sets for two-burner stoves and one-cabinet kitchens."
-        />
-        <Card
-          title="Storage & organization"
-          href="/storage-and-organization/"
-          eyebrow="Category"
-          description="Renter-friendly ways to triple your usable space without drilling."
-        />
-        <Card
-          title="Guides"
-          href="/guides/"
-          eyebrow="Learn"
-          description="Setup checklists, ventilation workarounds, and renter-friendly upgrades."
-        />
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-media" data-hero-media>
+      <Image
+        src={heroImage}
+        alt="A compact apartment kitchen with open shelves and a narrow wood countertop"
+        widths={[640, 960, 1440, 1920]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <a class="photo-credit" href="https://unsplash.com/photos/a-small-kitchen-with-a-sink-dishwasher-and-cupboards-6TyYpHfKkQo">Photo: Lisa Anna / Unsplash</a>
+    </div>
+
+    <div class="container container--wide hero-content" data-reveal-group>
+      <div class="hero-copy">
+        <h1 id="hero-heading" data-reveal>Kitchen gear that earns its counter space</h1>
+        <p data-reveal>
+          Independent reviews and practical guidance for kitchens under 100 square feet. We measure the details that product pages leave out.
+        </p>
+        <div class="hero-actions" data-reveal>
+          <a class="btn btn--primary" href="/appliances/">Explore our reviews <span aria-hidden="true">→</span></a>
+          <a class="editorial-link" href="/how-we-test/">How we test <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <NewsletterForm pageType="homepage" />
+  <div class="method-strip" aria-label="Our editorial approach" data-reveal-group>
+    <div class="container container--wide method-grid">
+      <article data-reveal>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V5h7v3H8v3h3v3H8v3h3v3H8v3h19v4H4Z" /></svg>
+        <div><h2>Measure the footprint</h2><p>Width, depth, handles, cords, and the clearance a small counter actually needs.</p></div>
+      </article>
+      <article data-reveal>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20v24H6V4Zm4 4v16h12V8H10Zm4 3h4v10h-4V11Z" /></svg>
+        <div><h2>Test the use case</h2><p>Capacity, cleanup, noise, and everyday cooking—not showroom specifications.</p></div>
+      </article>
+      <article data-reveal>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 12 6v8c0 6.5-4.2 10.6-12 13C8.2 27.6 4 23.5 4 17V9l12-6Zm0 4.2L8 11v6c0 4.2 2.5 7 8 9 5.5-2 8-4.8 8-9v-6l-8-3.8Zm-1 5.3h2V19h-2v-6.5Zm0 8.5h2v2h-2v-2Z" /></svg>
+        <div><h2>Name the tradeoffs</h2><p>Every recommendation explains who should buy—and who should confidently skip it.</p></div>
+      </article>
+    </div>
+  </div>
+
+  <section class="container container--wide section categories" aria-labelledby="categories-heading" data-reveal-group>
+    <div class="section-header" data-reveal>
+      <div><p class="section-label">Browse the edit</p><h2 id="categories-heading">Make room for what matters.</h2></div>
+      <a class="editorial-link" href="/appliances/">View all reviews <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="category-grid">
+      {categories.map((category) => (
+        <article class:list={['category-card', category.className]} data-reveal data-tilt>
+          <a href={category.href} aria-label={`Explore ${category.title}`}>
+            <div class="category-image">
+              <Image
+                src={category.image}
+                alt={category.alt}
+                widths={[360, 560, 800]}
+                sizes="(max-width: 767px) 100vw, 50vw"
+                loading="lazy"
+              />
+            </div>
+            <div class="category-copy">
+              <div><h3>{category.title}</h3><p>{category.description}</p></div>
+              <span class="round-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container container--wide section featured" aria-labelledby="featured-heading" data-reveal-group>
+    <div class="featured-copy" data-reveal>
+      <p class="section-label">Space planning, before shopping</p>
+      <h2 id="featured-heading">How much room does an air fryer really need?</h2>
+      <p class="featured-intro">The base measurement is only the beginning. Use our guide to account for handles, vents, wall clearance, and the basket you still need room to pull out.</p>
+      <ul class="feature-points">
+        <li><span aria-hidden="true">01</span> Measure the widest fixed point</li>
+        <li><span aria-hidden="true">02</span> Add the manual’s clearance</li>
+        <li><span aria-hidden="true">03</span> Leave a working landing zone</li>
+      </ul>
+      <a class="btn btn--primary" href="/appliances/air-fryers/air-fryer-size-guide/">Read the size guide <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="featured-media" data-reveal>
+      <Image
+        src={featuredImage}
+        alt="An air fryer and toaster sharing a compact kitchen counter"
+        widths={[640, 960, 1280]}
+        sizes="(max-width: 767px) 100vw, 58vw"
+        loading="lazy"
+      />
+      <figcaption>Air fryers need working room in front and ventilation around the unit. <a href="https://www.pexels.com/photo/modern-kitchen-with-air-fryer-and-toaster-29461935/">Photo: Lisa / Pexels</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="container container--wide section latest" aria-labelledby="latest-heading" data-reveal-group>
+    <div class="section-header" data-reveal>
+      <div><p class="section-label">From the test kitchen</p><h2 id="latest-heading">Read next</h2></div>
+      <a class="editorial-link" href="/guides/">All guides <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="story-list">
+      {latestStories.map((story, index) => (
+        <article data-reveal>
+          <a href={story.href}>
+            <span class="story-number" aria-hidden="true">0{index + 1}</span>
+            <div class="story-copy"><p>{story.eyebrow}</p><h3>{story.title}</h3><span>{story.description}</span></div>
+            <span class="round-arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <div class="container container--wide newsletter-wrap" data-reveal-group>
+    <div data-reveal><NewsletterForm pageType="homepage" variant="dark" /></div>
   </div>
 </BaseLayout>
 
 <style>
-  .hero {
-    padding-block: var(--sp-12);
-    max-width: 40rem;
+  .hero { position: relative; min-height: clamp(39rem, 72vh, 48rem); display: grid; align-items: end; overflow: clip; background: var(--c-forest); }
+  .hero-media { position: absolute; inset: 0; }
+  .hero-media::after { position: absolute; inset: 0; content: ''; background: linear-gradient(90deg, rgb(18 32 26 / .82) 0%, rgb(18 32 26 / .54) 44%, rgb(18 32 26 / .08) 76%), linear-gradient(0deg, rgb(18 32 26 / .48), transparent 55%); }
+  .hero-media :global(img) { width: 100%; height: 108%; object-fit: cover; object-position: center 58%; will-change: transform; }
+  .hero-content { position: relative; z-index: 2; padding-block: clamp(3rem, 7vw, 6rem); }
+  .hero-copy { max-width: 47rem; }
+  .hero h1 { max-width: 12ch; color: #fffaf1; font-size: clamp(4.5rem, 6.5vw, 6rem); text-shadow: 0 2px 18px rgb(0 0 0 / .12); }
+  .hero-copy > p { max-width: 37rem; margin: 1.5rem 0 2rem; color: #e4e8df; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.55; }
+  .hero-actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .hero .editorial-link { color: #fffaf1; }
+  .photo-credit { position: absolute; right: 1rem; bottom: .45rem; z-index: 3; display: inline-flex; min-height: 44px; align-items: center; color: #fff; font-size: .65rem; text-decoration: none; opacity: .78; }
+
+  .editorial-link { display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; color: var(--c-text); font-size: .82rem; font-weight: 750; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: .5rem; }
+  .editorial-link span { transition: transform 180ms ease; }
+  .editorial-link:hover span { transform: translateX(3px); }
+  .section-label { margin-bottom: .8rem; color: var(--c-accent-strong); font-size: .7rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+
+  .method-strip { border-bottom: 1px solid var(--c-border); background: var(--c-surface); }
+  .method-grid { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: 1.6rem; }
+  .method-grid article { display: grid; grid-template-columns: 38px 1fr; gap: 1rem; padding: .4rem clamp(1rem, 3vw, 2rem); border-left: 1px solid var(--c-border); }
+  .method-grid article:first-child { padding-left: 0; border-left: 0; }
+  .method-grid article:last-child { padding-right: 0; }
+  .method-grid svg { width: 32px; fill: none; stroke: var(--c-forest); stroke-width: 1.25; stroke-linejoin: round; }
+  .method-grid h2 { margin: 0 0 .25rem; font-family: var(--font-body); font-size: .83rem; font-weight: 800; letter-spacing: 0; }
+  .method-grid p { margin: 0; color: var(--c-text-muted); font-size: .72rem; line-height: 1.5; }
+
+  .section { padding-top: clamp(5rem, 10vw, 9rem); }
+  .section-header { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.25rem; }
+  .section-header h2 { max-width: 14ch; margin: 0; font-size: clamp(2.7rem, 5.2vw, 5.25rem); }
+  .category-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 1rem; }
+  .category-card { min-width: 0; perspective: 900px; transform-style: preserve-3d; }
+  .category-card > a { display: grid; height: 100%; color: var(--c-text); border: 1px solid var(--c-border); background: var(--c-surface); text-decoration: none; box-shadow: 0 0 0 rgb(30 40 34 / 0); transition: box-shadow 180ms ease, border-color 180ms ease; }
+  .category-card > a:hover { border-color: #a89583; box-shadow: var(--shadow); }
+  .category-card--wide { grid-column: span 1; }
+  .category-image { aspect-ratio: 16 / 10; overflow: hidden; background: var(--c-surface-alt); }
+  .category-image :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms cubic-bezier(.22, 1, .36, 1); }
+  .category-card > a:hover .category-image :global(img) { transform: scale(1.035); }
+  .category-copy { display: flex; min-height: 11rem; align-items: end; justify-content: space-between; gap: 1.5rem; padding: clamp(1.25rem, 3vw, 2rem); }
+  .category-copy h3 { margin: 0 0 .6rem; font-size: clamp(1.8rem, 3vw, 2.8rem); }
+  .category-copy p { max-width: 32rem; margin: 0; color: var(--c-text-muted); font-size: .85rem; }
+  .round-arrow { display: grid; width: 44px; height: 44px; flex: 0 0 44px; place-items: center; border: 1px solid currentColor; border-radius: 50%; transition: color 180ms ease, background-color 180ms ease, transform 180ms ease; }
+  a:hover > .round-arrow, a:hover .round-arrow { color: var(--c-on-accent); background: var(--c-accent); transform: rotate(8deg); }
+
+  .featured { display: grid; grid-template-columns: .83fr 1.17fr; align-items: stretch; }
+  .featured-copy { display: flex; align-items: flex-start; flex-direction: column; justify-content: center; padding: clamp(2rem, 5vw, 4.5rem); color: #f6f0e5; background: var(--c-forest); }
+  .featured-copy .section-label { color: #e9a66d; }
+  .featured-copy h2 { margin: 0 0 1.5rem; color: #fffaf1; font-size: clamp(2.4rem, 4vw, 4.3rem); }
+  .featured-intro { color: #d4ddd6; font-size: .95rem; }
+  .feature-points { width: 100%; margin: 1rem 0 2rem; padding: 0; list-style: none; }
+  .feature-points li { display: flex; align-items: center; gap: 1rem; padding-block: .65rem; border-top: 1px solid #ffffff24; color: #eef2ec; font-size: .82rem; }
+  .feature-points span { color: #e9a66d; font-size: .65rem; font-weight: 800; letter-spacing: .1em; }
+  .featured-media { position: relative; min-height: 39rem; overflow: hidden; background: var(--c-surface-alt); }
+  .featured-media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 47% center; }
+  .featured-media figcaption { position: absolute; right: 1rem; bottom: 1rem; left: 1rem; padding: .7rem .8rem; color: #fff; background: rgb(18 32 26 / .78); font-size: .68rem; backdrop-filter: blur(8px); }
+  .featured-media figcaption a { color: #fff; }
+
+  .latest .section-header h2 { font-size: clamp(2.6rem, 4vw, 4rem); }
+  .story-list { border-top: 1px solid var(--c-text); }
+  .story-list article { border-bottom: 1px solid var(--c-border); }
+  .story-list a { display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; gap: clamp(1rem, 3vw, 3rem); min-height: 9rem; padding-block: 1.5rem; color: var(--c-text); text-decoration: none; }
+  .story-number { color: var(--c-accent-strong); font-size: .72rem; font-weight: 850; letter-spacing: .1em; }
+  .story-copy p { margin: 0 0 .35rem; color: var(--c-accent-strong); font-size: .65rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .story-copy h3 { margin: 0 0 .45rem; font-size: clamp(1.5rem, 2.5vw, 2.25rem); }
+  .story-copy > span { color: var(--c-text-muted); font-size: .83rem; }
+  .newsletter-wrap { padding-inline: clamp(1rem, 3vw, 2rem); }
+
+  @media (max-width: 767px) {
+    .hero { min-height: 45rem; }
+    .hero-media::after { background: linear-gradient(0deg, rgb(18 32 26 / .88) 0%, rgb(18 32 26 / .45) 68%, rgb(18 32 26 / .16) 100%); }
+    .hero-media :global(img) { object-position: 56% center; }
+    .hero-content { padding-bottom: 4.5rem; }
+    .hero h1 { max-width: 10ch; font-size: clamp(3.6rem, 16vw, 5.2rem); }
+    .photo-credit { top: .75rem; right: .75rem; bottom: auto; }
+    .method-grid { grid-template-columns: 1fr; }
+    .method-grid article { padding: 1.1rem 0; border-top: 1px solid var(--c-border); border-left: 0; }
+    .method-grid article:first-child { border-top: 0; }
+    .section-header { align-items: flex-start; flex-direction: column; }
+    .category-grid { grid-template-columns: 1fr; }
+    .category-card--wide { grid-column: auto; }
+    .category-copy { min-height: 9.5rem; }
+    .featured { grid-template-columns: 1fr; }
+    .featured-media { min-height: 27rem; order: -1; }
+    .story-list a { grid-template-columns: 2rem 1fr auto; }
+    .story-copy > span { display: none; }
   }
-  .hero-sub {
-    font-size: var(--fs-md);
-    color: var(--c-text-muted);
-    margin-block: var(--sp-4) var(--sp-6);
-  }
-  .hero-links {
-    display: flex;
-    gap: var(--sp-4);
-    flex-wrap: wrap;
-  }
-  .card-grid {
-    display: grid;
-    gap: var(--sp-4);
-    grid-template-columns: 1fr;
-    margin-block: var(--sp-4) var(--sp-8);
-  }
-  @media (min-width: 768px) {
-    .card-grid {
-      grid-template-columns: 1fr 1fr;
-    }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .hero h1 { font-size: 5.6rem; }
+    .featured { grid-template-columns: 1fr 1fr; }
   }
 </style>

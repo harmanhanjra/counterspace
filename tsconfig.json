@@ -9,6 +9,6 @@
       "@styles/*": ["src/styles/*"]
     }
   },
-  "include": ["src/**/*", "sanity/**/*"],
-  "exclude": ["dist", "node_modules"]
+  "include": ["src/**/*"],
+  "exclude": ["dist", "node_modules", "sanity", "worker"]
 }

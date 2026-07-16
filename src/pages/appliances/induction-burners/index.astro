@@ -1,0 +1,72 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import EvidenceBox from '@components/EvidenceBox.astro';
+import { breadcrumbSchema } from '@lib/schema';
+
+/**
+ * Cluster hub — induction burners. Reviews pending; the hub launches with
+ * genuine educational guidance so it isn't a thin placeholder, and gains
+ * comparison/review cards as they publish.
+ */
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Appliances', href: '/appliances/' },
+  { label: 'Induction burners', href: '/appliances/induction-burners/' },
+];
+---
+
+<BaseLayout
+  title="Portable Induction Burners for Apartments"
+  description="Why portable induction is the small-kitchen power move: no vent hood needed, no open flame, and it stores in a cabinet. Reviews in testing."
+  path="/appliances/induction-burners/"
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <div class="container">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>Portable induction burners</h1>
+    <p>
+      A portable induction burner is the single most space-efficient way to add
+      cooking capacity to a small kitchen: it needs no vent hood, produces no
+      open flame (landlord-friendly), and stores vertically in a cabinet when
+      you're done. It's also the escape hatch when your rental's coil stove has
+      one working burner.
+    </p>
+
+    <h2>What matters in a small kitchen</h2>
+    <ul>
+      <li>
+        <strong>Circuit draw:</strong> most units pull 1,800 W — on older
+        apartment wiring, that's the whole 15 A circuit. Running one beside a
+        microwave on the same circuit trips breakers.
+      </li>
+      <li>
+        <strong>Cookware compatibility:</strong> induction needs magnetic
+        cookware. If a magnet doesn't stick to your pan's base, it won't work.
+      </li>
+      <li>
+        <strong>Minimum pan size sensing:</strong> many burners won't detect
+        small pans (under ~5 in base) — a real problem for solo cooking.
+      </li>
+      <li>
+        <strong>Fan noise:</strong> the cooling fan runs constantly; in a studio
+        apartment you will hear it.
+      </li>
+    </ul>
+
+    <EvidenceBox kind="tested" title="What we're testing now">
+      <p>
+        Our induction review round measures real power draw at the wall, minimum
+        detected pan size, fan noise at 3 feet, and time-to-boil for one liter.
+        Reviews publish here as they complete — no picks until testing is done.
+      </p>
+    </EvidenceBox>
+
+    <p>
+      Meanwhile: our <a href="/guides/first-apartment-kitchen-checklist/">first-apartment
+      checklist</a> covers when a burner earns a spot, and the
+      <a href="/appliances/air-fryers/">air fryer hub</a> covers the other half
+      of the no-vent-hood kitchen.
+    </p>
+  </div>
+</BaseLayout>

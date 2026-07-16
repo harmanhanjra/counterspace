@@ -1,0 +1,205 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Disclosure from '@components/Disclosure.astro';
+import Byline from '@components/Byline.astro';
+import SpecSheet from '@components/SpecSheet.astro';
+import BuySkip from '@components/BuySkip.astro';
+import AffiliateCta from '@components/AffiliateCta.astro';
+import FaqAccordion from '@components/FaqAccordion.astro';
+import { breadcrumbSchema, articleSchema, faqSchema } from '@lib/schema';
+import { demoProducts, demoAuthor } from '@lib/sanity';
+
+/**
+ * VERSUS TEMPLATE — head-to-head, decision-first.
+ * Structure: scenario-based winner up top → side-by-side specs → per-product
+ * buy-if/skip-if → FAQ. No "it depends" cop-outs: every scenario names a winner.
+ * ⚠ Placeholder demo data until real testing exists.
+ */
+const a = demoProducts[0];
+const b = demoProducts[1];
+const path = '/vs/example-compact-4qt-vs-slim-2qt/';
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Head-to-head', href: '/vs/' },
+  { label: `${a.brand} 4Qt vs 2Qt`, href: path },
+];
+const datePublished = '2026-07-16';
+const dateModified = '2026-07-16';
+
+const scenarios = [
+  {
+    scenario: 'You cook dinner for two most nights',
+    winner: a.name,
+    why: 'Placeholder: the 4 qt basket fits two portions without batch cooking.',
+  },
+  {
+    scenario: 'Your total counter is one cutting board wide',
+    winner: b.name,
+    why: 'Placeholder: 36 fewer square inches of footprint is the whole ballgame.',
+  },
+  {
+    scenario: 'You mostly reheat leftovers and crisp frozen snacks',
+    winner: b.name,
+    why: 'Placeholder: smaller chamber preheats faster for single servings.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'Is a bigger air fryer ever worse?',
+    answer:
+      'Placeholder answer: yes — larger chambers heat slower and waste energy on small loads, beyond just occupying counter space.',
+  },
+];
+
+const schemas = [
+  breadcrumbSchema(crumbs),
+  articleSchema({
+    headline: `${a.name} vs ${b.name}: Which Fits Your Kitchen?`,
+    description: 'Placeholder versus description — replaced by CMS metaDescription at launch.',
+    path,
+    datePublished,
+    dateModified,
+    author: demoAuthor,
+  }),
+  faqSchema(faqs),
+];
+
+const specRows: [string, string | number | undefined, string | number | undefined][] = [
+  ['Counter footprint', a.footprintSqIn && `${a.footprintSqIn} sq in`, b.footprintSqIn && `${b.footprintSqIn} sq in`],
+  ['Dimensions', a.specs.dimensions, b.specs.dimensions],
+  ['Capacity', a.specs.capacity, b.specs.capacity],
+  ['Weight', a.specs.weightLbs && `${a.specs.weightLbs} lb`, b.specs.weightLbs && `${b.specs.weightLbs} lb`],
+  ['Wattage', a.specs.wattage && `${a.specs.wattage} W`, b.specs.wattage && `${b.specs.wattage} W`],
+];
+---
+
+<BaseLayout
+  title={`${a.name} vs ${b.name}`}
+  description="Placeholder versus description — replaced by CMS metaDescription at launch."
+  path={path}
+  schemas={schemas}
+>
+  <article class="container">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>{a.name} vs {b.name}</h1>
+    <Byline
+      authorName={demoAuthor.name}
+      authorSlug={demoAuthor.slug}
+      authorRole={demoAuthor.role}
+      datePublished={datePublished}
+      dateModified={dateModified}
+    />
+    <Disclosure />
+
+    <p>
+      <em>⚠ Placeholder content demonstrating the versus template — not a real comparison.</em>
+    </p>
+
+    <section class="scenarios" aria-labelledby="sc-heading">
+      <h2 id="sc-heading">Pick by your situation</h2>
+      <ul>
+        {
+          scenarios.map((s) => (
+            <li>
+              <p class="sc-q">{s.scenario}</p>
+              <p class="sc-a">
+                <strong>→ {s.winner}</strong>
+                <span class="sc-why"> — {s.why}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <h2>Side-by-side specs</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Specification comparison</caption>
+        <thead>
+          <tr>
+            <th scope="col">Spec</th>
+            <th scope="col">{a.name}</th>
+            <th scope="col">{b.name}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            specRows.map(([label, va, vb]) => (
+              <tr>
+                <th scope="row">{label}</th>
+                <td>{va ?? '—'}</td>
+                <td>{vb ?? '—'}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cta-row">
+      {
+        a.merchantLinks[0] && (
+          <AffiliateCta link={a.merchantLinks[0]} productSlug={a.slug} position="inline" label={`${a.name}: check price`} />
+        )
+      }
+      {
+        b.merchantLinks[0] && (
+          <AffiliateCta link={b.merchantLinks[0]} productSlug={b.slug} position="inline" label={`${b.name}: check price`} />
+        )
+      }
+    </div>
+
+    <h2>The details</h2>
+    <SpecSheet product={a} />
+    <BuySkip
+      buyIf={['Placeholder: you feed two or more', 'Placeholder: you batch-cook']}
+      skipIf={['Placeholder: counter under 100 sq in free']}
+    />
+    <SpecSheet product={b} />
+    <BuySkip
+      buyIf={['Placeholder: solo household', 'Placeholder: tightest counters']}
+      skipIf={['Placeholder: you roast whole vegetables regularly']}
+    />
+
+    <FaqAccordion faqs={faqs} />
+  </article>
+</BaseLayout>
+
+<style>
+  .scenarios ul {
+    list-style: none;
+    padding: 0;
+  }
+  .scenarios li {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    padding: var(--sp-4);
+    margin-bottom: var(--sp-3);
+  }
+  .sc-q {
+    font-weight: 600;
+    margin-bottom: var(--sp-1);
+  }
+  .sc-a {
+    margin: 0;
+  }
+  .sc-a strong {
+    color: var(--c-accent-strong);
+  }
+  .sc-why {
+    color: var(--c-text-muted);
+  }
+  .cta-row {
+    display: flex;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+    margin-block: var(--sp-6);
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+</style>

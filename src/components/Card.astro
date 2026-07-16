@@ -13,7 +13,7 @@ interface Props {
 const { title, href, description, eyebrow } = Astro.props;
 ---
 
-<article class="card">
+<article class="card motion-card">
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
   <h3>{href ? <a href={href}>{title}</a> : title}</h3>
   <p class="desc">{description}</p>

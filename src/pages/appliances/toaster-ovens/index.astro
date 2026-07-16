@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import EvidenceBox from '@components/EvidenceBox.astro';
+import { breadcrumbSchema } from '@lib/schema';
+
+/** Cluster hub — toaster ovens. Educational launch content; reviews pending. */
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Appliances', href: '/appliances/' },
+  { label: 'Toaster ovens', href: '/appliances/toaster-ovens/' },
+];
+---
+
+<BaseLayout
+  title="Toaster Ovens for Small Kitchens"
+  description="When a toaster oven replaces three appliances — and when it's just a bigger toaster. Sizing and clearance guidance for small kitchens. Reviews in testing."
+  path="/appliances/toaster-ovens/"
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <div class="container">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>Toaster ovens</h1>
+    <p>
+      In a kitchen without a real oven — or with one you don't trust — a good
+      toaster oven bakes, roasts, toasts, and reheats. The catch: the useful
+      ones are big, and manufacturers quote interior capacity while your counter
+      pays for the exterior.
+    </p>
+
+    <h2>What matters in a small kitchen</h2>
+    <ul>
+      <li>
+        <strong>Cabinet clearance:</strong> manuals typically require several
+        inches of top clearance — under upper cabinets, that rules out more
+        counters than footprint does. Check your cabinet height before buying.
+      </li>
+      <li>
+        <strong>Exterior vs interior size:</strong> "fits a 12-inch pizza"
+        usually means a 20-inch-wide machine. We measure both.
+      </li>
+      <li>
+        <strong>Door swing:</strong> a drop-down door needs landing space in
+        front — on a galley counter, that's your prep area while it's open.
+      </li>
+      <li>
+        <strong>Air-fry combos:</strong> convection toaster ovens overlap heavily
+        with air fryers; owning both rarely makes sense under 100 sq ft.
+      </li>
+    </ul>
+
+    <EvidenceBox kind="tested" title="What we're testing now">
+      <p>
+        Our toaster-oven round measures exterior footprint with door open,
+        required top clearance against real cabinet heights, preheat time, and
+        toast evenness. Reviews publish here as testing completes.
+      </p>
+    </EvidenceBox>
+
+    <p>
+      Deciding between a toaster oven and an air fryer? Start with the
+      <a href="/appliances/air-fryers/air-fryer-size-guide/">air fryer size guide</a> —
+      the capacity math is the same.
+    </p>
+  </div>
+</BaseLayout>

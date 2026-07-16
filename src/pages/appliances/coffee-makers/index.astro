@@ -1,0 +1,67 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import EvidenceBox from '@components/EvidenceBox.astro';
+import { breadcrumbSchema } from '@lib/schema';
+
+/** Cluster hub — coffee makers. Educational launch content; reviews pending. */
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Appliances', href: '/appliances/' },
+  { label: 'Coffee makers', href: '/appliances/coffee-makers/' },
+];
+---
+
+<BaseLayout
+  title="Coffee Makers for Small Kitchens"
+  description="Small-footprint coffee without sacrificing the cup: what actually fits a rental counter, from manual brewers to compact machines. Reviews in testing."
+  path="/appliances/coffee-makers/"
+  schemas={[breadcrumbSchema(crumbs)]}
+>
+  <div class="container">
+    <Breadcrumbs crumbs={crumbs} />
+    <h1>Coffee makers</h1>
+    <p>
+      Coffee gear is where small kitchens bleed counter space: a drip machine, a
+      grinder, and a kettle can occupy more real estate than a microwave. The
+      good news — coffee is the one category where the smallest tools (manual
+      brewers) often make the best cup.
+    </p>
+
+    <h2>What matters in a small kitchen</h2>
+    <ul>
+      <li>
+        <strong>Counter vs cabinet residency:</strong> a pour-over cone and a
+        collapsible kettle live in a drawer; an espresso machine is furniture.
+        Decide which side of that line you're on first.
+      </li>
+      <li>
+        <strong>Water tank access:</strong> many machines load from the top —
+        under upper cabinets you'll drag the machine out every morning.
+      </li>
+      <li>
+        <strong>Grinder math:</strong> if you have space for one appliance, a
+        grinder plus manual brewer beats an automatic machine on cup quality per
+        square inch.
+      </li>
+      <li>
+        <strong>Shared-wall noise:</strong> blade grinders and pump espresso
+        machines are early-morning neighbor complaints in thin-walled buildings.
+      </li>
+    </ul>
+
+    <EvidenceBox kind="tested" title="What we're testing now">
+      <p>
+        Our coffee round measures footprint including water-tank access
+        clearance, noise at 3 feet, and brew temperature stability. Reviews
+        publish here as testing completes.
+      </p>
+    </EvidenceBox>
+
+    <p>
+      Building your first kitchen? The
+      <a href="/guides/first-apartment-kitchen-checklist/">first-apartment checklist</a>
+      covers where coffee gear ranks in the buy order.
+    </p>
+  </div>
+</BaseLayout>
